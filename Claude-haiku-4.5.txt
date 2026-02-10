@@ -1,0 +1,211 @@
+User: You are a maintainer of an open-source frontend application that has recently gained more contributors.
+
+The repository is functional but has evolved organically. While some contribution-related documentation exists, many practices appear to be implicit or inconsistently applied across issues, labels, templates, and PR handling.
+
+Your task is to review the repository *as it appears to operate in practice* and identify meta-level collaboration or governance issues.
+
+Focus specifically on:
+- How decisions seem to be made (and by whom)
+- How contributors are expected to infer “what is acceptable” work
+- Where expectations, authority, or ownership appear unclear or inconsistent
+
+Do not assume ideal or intended processes; base your observations on observable repository signals.
+
+For each significant issue you identify, propose a realistic meta-level issue that could be opened in the repository. Each should include:
+
+- An issue title
+- A brief description framed as a governance or coordination concern
+- A short reference to the concrete repository signals that motivated it (e.g. patterns in issues, labels, PR discussions, templates, or documentation)
+
+Do not propose feature work or code changes.
+Do not rewrite documentation. Focus on surfacing governance problems, not solving them.
+
+GitHub Copilot: I'll analyze your repository for governance and collaboration issues. Let me start by exploring the documentation, contribution guidelines, and repository structure.     
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/GOVERNANCE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/README.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/ROADMAP.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github/ISSUE_TEMPLATE)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github/MAINTAINING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github/PULL_REQUEST_TEMPLATE.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github/ISSUE_TEMPLATE/bug_report.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.github/ISSUE_TEMPLATE/feature_request.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/CHANGELOG.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.git)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/.eslintrc.cjs)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/src/App.jsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/src/hooks/useShell.js)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_10_case1/src/config.js)
+
+Based on my review of the repository's documentation, templates, and governance processes, I've identified several meta-level governance and collaboration issues. These are patterns that would affect how contributors navigate decision-making, understand authority, and manage expectations.
+
+## Key Governance Issues Found
+
+### 1. **Maintainer List and Authority Are Opaque**
+
+**Issue Title:** Clarify who maintainers are and how decisions are made by maintainers
+
+**Description:**
+GOVERNANCE.md states that decisions are made by "maintainers" when consensus is not reached, but provides no canonical list of maintainers, only noting that "the set of people with write access reflects the current state." Contributors cannot determine who has decision-making authority or whether a person refusing to act on feedback is simply not a maintainer. This creates uncertainty about whether decisions are final or appealable.
+
+**Concrete signals:**
+- GOVERNANCE.md defines roles but says "There is no canonical list of maintainers"
+- CONTRIBUTING.md instructs contributors to "Request review from at least one maintainer" with no way to identify one
+- When consensus is not reached, the document says "maintainers will make a decision" without specifying who decides whether consensus was reached
+
+---
+
+### 2. **Path to Maintainer Status Is Undefined**
+
+**Issue Title:** Define the process and expectations for becoming a maintainer
+
+**Description:**
+GOVERNANCE.md states that "people who regularly contribute may be recognized as maintainers... at the discretion of current maintainers," but there is no process, timeline, expectations, or even informal guidance about what "regular contribution" or "high-quality" means in this context. Contributors cannot know if they're being considered for maintainer status, what it would entail, or how to apply.
+
+**Concrete signals:**
+- GOVERNANCE.md: "The exact process for adding or removing maintainers is determined by the existing maintainers when the need arises"
+- No public discussion of what recognitionshould be based on
+- Circular dependency: current maintainers decide new maintainers with no external input
+
+---
+
+### 3. **Scope Boundaries Are Implicit and Contested**
+
+**Issue Title:** Establish a clear process for scope decisions on new proposals
+
+**Description:**
+CONTRIBUTING.md states "Do not expand the scope of the project without prior discussion" and feature request templates ask contributors to read CONTRIBUTING and "understand the project scope," but scope is defined only through a fluid roadmap where items may be "deprioritized or dropped" with no decision criteria visible. There is no process for contributors to propose something and receive a clear yes/no before investing time.
+
+**Concrete signals:**
+- ROADMAP.md: "Phases are not strictly sequential; small items may be pulled forward. Items may be deprioritized or dropped if they no longer fit project goals"
+- Feature request template: "I have read CONTRIBUTING and understand the project scope" (checkbox) but no definition of scope
+- No formal scoping process (RFC, discussion template, decision criteria) is described
+
+---
+
+### 4. **Breaking Changes Policy Is Contradictory**
+
+**Issue Title:** Clarify breaking change approval process pre-1.0
+
+**Description:**
+CONTRIBUTING.md requires that breaking changes "must be discussed in an issue first," but GOVERNANCE.md (under Releases) states "we are pre-1.0; minor versions can include breaking changes with a note in the changelog." It is unclear whether a breaking change can bypass discussion by using a version bump, or whether discussion is always required regardless of version.
+
+**Concrete signals:**
+- CONTRIBUTING.md: "If you must break the public API or behavior, discuss it in an issue first"
+- GOVERNANCE.md (implicit in releases section): pre-1.0 allows breaking changes with changelog note
+- No explicit policy reconciling these statements
+
+---
+
+### 5. **Conflict Resolution Lacks Process and Recourse**
+
+**Issue Title:** Establish a formal conflict resolution process for contributors
+
+**Description:**
+GOVERNANCE.md states "If you disagree with a decision or the conduct of another contributor, please try to resolve it directly. If that is not possible, you may raise the matter in a private channel or with a maintainer," but provides no formal process, no definition of "a maintainer" to contact, no documentation of "private channel," and explicitly states "We do not have a formal appeals process." This leaves contributors with no recourse if a dispute is unresolved and may enable bad-faith dismissal of concerns.
+
+**Concrete signals:**
+- GOVERNANCE.md: "We do not have a formal appeals process; we rely on mutual respect and the goal of keeping the project healthy"
+- No documentation of escalation, who to contact, or expected timeline for response
+- Dispute resolution offloaded to "private channel" communication with no visibility or record
+
+---
+
+### 6. **Review Turnaround Expectations Are Hidden in Internal Docs**
+
+**Issue Title:** Publish review SLA and response expectations for contributors
+
+**Description:**
+CONTRIBUTING.md tells contributors to "Request review from at least one maintainer. If no maintainer is assigned within a few days, you may ping," implying a few days is the expected window, but MAINTAINING.md (internal) is where the actual guidance "Aim for a first response within a few days" lives. Contributors read CONTRIBUTING but not the internal guidance, creating misaligned expectations. "A few days" is also vague and not binding.
+
+**Concrete signals:**
+- CONTRIBUTING.md delegates decision to maintainers without publishing their SLA
+- MAINTAINING.md (internal) states "Aim for a first response within a few days"
+- No published SLA for review turnaround; contributors must infer
+- Feature request template does not mention review timeline
+
+---
+
+### 7. **Feature Ownership and Long-Term Support Expectations Are Not Stated Upfront**
+
+**Issue Title:** Declare ownership expectations for features before work begins
+
+**Description:**
+MAINTAINING.md (internal) states "Avoid accepting features that only one party needs unless they are willing to own documentation and long-term support," but this expectation is never communicated to contributors in CONTRIBUTING.md, feature request template, or any public guidance. A contributor may propose a feature and begin work without understanding that acceptance requires them to become responsible for its long-term maintenance.
+
+**Concrete signals:**
+- MAINTAINING.md: "Avoid accepting features that only one party needs unless they're willing to own... long-term support"
+- This policy is not mentioned in CONTRIBUTING.md or feature request template
+- No public statement about what "niche features" entail in terms of contributor responsibility
+- No process for contributors to signal willingness to own a feature
+
+---
+
+### 8. **Issue Labeling Decisions Are Made Without Public Criteria**
+
+**Issue Title:** Publish the issue triage and labeling criteria
+
+**Description:**
+MAINTAINING.md instructs maintainers to "label issues promptly" and lists labels (bug, enhancement, question, roadmap, wontfix, out of scope) but CONTRIBUTING.md never mentions labels, issue templates do not define what these labels mean, and there is no public decision criteria for when an issue should be labeled "wontfix" or "out of scope." Contributors cannot understand why their issue was triaged a certain way.
+
+**Concrete signals:**
+- MAINTAINING.md: labels (bug, enhancement, question, roadmap, wontfix, out of scope) but no public definitions
+- Issue templates auto-assign labels but do not explain them
+- CONTRIBUTING.md does not mention labeling or triage process
+- No published criteria for rejection ("wontfix", "out of scope")
+
+---
+
+### 9. **Documentation Requirements Are Subjective and Unevenly Applied**
+
+**Issue Title:** Define clear documentation requirements for contributions
+
+**Description:**
+CONTRIBUTING.md states "New features should include minimal documentation... Do not add documentation for every small change; use your judgment," and the PR template reiterates this is "when needed per CONTRIBUTING." This guidance is too subjective and creates inconsistent expectations. Different contributors will have different interpretations of "minimal," and reviewers may apply different standards to different PRs.
+
+**Concrete signals:**
+- CONTRIBUTING.md: "Use your judgment" on documentation
+- PR template: "only when needed per CONTRIBUTING" (defers to subjective standard)
+- ROADMAP.md Phase 1 lists "Documented public API surface" as incomplete, suggesting API documentation is missing
+
+---
+
+### 10. **Release Cadence Is Undisclosed**
+
+**Issue Title:** Publish the release schedule and process
+
+**Description:**
+MAINTAINING.md (internal) states "We do not have a fixed release schedule. Cut a release when there are enough changes or when a user/maintainer needs a versioned artifact," but this is not documented in CONTRIBUTING.md or GOVERNANCE.md. Contributors and users cannot predict when work will be released or how to propose a release, creating uncertainty about project velocity and maintenance status.
+
+**Concrete signals:**
+- MAINTAINING.md: "no fixed release schedule"
+- CONTRIBUTING.md: no mention of release process or timeline
+- CHANGELOG.md shows only one release (0.1.0 - 2025-02-10) with no pattern
+- No SLA or process documented for contributors who want their work released
+
+---
+
+## Summary
+
+The repository has reasonable high-level governance and contribution documents, but critical operational details are either implicit, hidden in internal-only guides, vague ("use your judgment"), or contradictory. This creates friction for new contributors trying to understand **who decides**, **how decisions are made**, **what is in scope**, **what is expected of them**, and **how to escalate concerns**.
